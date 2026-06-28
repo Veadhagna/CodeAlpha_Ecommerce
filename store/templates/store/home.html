@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<h2 class="mb-4 text-center">🛍 Our Products</h2>
+<div class="mb-3">
+
+<a href="/"
+class="btn btn-dark">
+
+All
+
+</a>
+
+{% for category in categories %}
+
+<a
+href="/?category={{ category }}"
+class="btn btn-outline-primary">
+
+{{ category }}
+
+</a>
+
+{% endfor %}
+
+</div>
+<form method="GET" class="mb-4">
+
+<div class="input-group">
+
+<input
+type="text"
+name="q"
+class="form-control"
+placeholder="Search Products..."
+value="{{ request.GET.q }}">
+
+<button class="btn btn-primary">
+
+Search
+
+</button>
+
+</div>
+
+</form>
+
+<div class="row">
+
+{% for product in products %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card h-100 shadow">
+
+<img src="{{ product.image }}"
+class="card-img-top"
+height="250">
+
+<div class="card-body">
+
+<h5>{{ product.name }}</h5>
+
+<p>{{ product.description|truncatewords:15 }}</p>
+
+<span class="badge bg-primary">
+
+{{ product.category }}
+
+</span>
+
+<h4 class="mt-3">
+
+₹{{ product.price }}
+
+</h4>
+
+<a href="/product/{{ product.id }}/"
+class="btn btn-dark">
+
+View Details
+
+</a>
+
+<a href="/add-to-cart/{{ product.id }}/"
+class="btn btn-success">
+
+Add To Cart
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
