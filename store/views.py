@@ -76,19 +76,44 @@ def checkout(request):
     if not cart_items.exists():
         return redirect("cart")
 
-    order = Order.objects.create(user=request.user)
+    total = sum(item.product.price * item.quantity for item in cart_items)
 
-    for item in cart_items:
+    if request.method == "POST":
 
-        OrderItem.objects.create(
-            order=order,
-            product=item.product,
-            quantity=item.quantity
+        order = Order.objects.create(
+
+            user=request.user,
+
+            full_name=request.POST["full_name"],
+            phone=request.POST["phone"],
+
+            address=request.POST["address"],
+            city=request.POST["city"],
+            state=request.POST["state"],
+            pincode=request.POST["pincode"],
+
+            payment_method=request.POST["payment_method"]
+
         )
 
-    cart_items.delete()
+        for item in cart_items:
 
-    return redirect("orders")
+            OrderItem.objects.create(
+
+                order=order,
+                product=item.product,
+                quantity=item.quantity
+
+            )
+
+        cart_items.delete()
+
+        return redirect("order_success", order.id)
+
+    return render(request, "store/checkout.html", {
+        "items": cart_items,
+        "total": total
+    })
 
 
 @login_required
@@ -101,5 +126,28 @@ def orders(request):
         "store/orders.html",
         {
             "orders": orders
+        }
+    )
+    
+@login_required
+def order_success(request, id):
+
+    order = get_object_or_404(
+        Order,
+        id=id,
+        user=request.user
+    )
+
+    total = 0
+
+    for item in order.orderitem_set.all():
+        total += item.product.price * item.quantity
+
+    return render(
+        request,
+        "store/order_success.html",
+        {
+            "order": order,
+            "total": total
         }
     )

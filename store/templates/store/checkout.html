@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="mb-4">Checkout</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Full Name</label>
+            <input type="text" class="form-control" name="full_name" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Phone Number</label>
+            <input type="text" class="form-control" name="phone" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Address</label>
+            <textarea class="form-control" name="address" rows="3" required></textarea>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <label>City</label>
+                <input type="text" class="form-control" name="city" required>
+            </div>
+
+            <div class="col-md-4">
+                <label>State</label>
+                <input type="text" class="form-control" name="state" required>
+            </div>
+
+            <div class="col-md-4">
+                <label>Pincode</label>
+                <input type="text" class="form-control" name="pincode" required>
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="mb-3">
+
+            <label>Payment Method</label>
+
+            <select class="form-control" name="payment_method">
+
+                <option>Cash On Delivery</option>
+                <option>UPI</option>
+                <option>Credit Card</option>
+
+            </select>
+
+        </div>
+
+        <button class="btn btn-success btn-lg">
+
+            Place Order
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

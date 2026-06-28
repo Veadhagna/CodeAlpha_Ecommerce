@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+
+    <div class="card shadow p-5">
+
+        <h1 class="text-success">
+            🎉 Order Placed Successfully!
+        </h1>
+
+        <hr>
+
+        <h4>
+            Order ID :
+            #{{ order.id }}
+        </h4>
+
+        <h5>
+            Payment :
+            {{ order.payment_method }}
+        </h5>
+        <hr>
+
+<h4 class="text-primary">
+
+Order Total
+
+</h4>
+
+<h2 class="text-success">
+
+₹{{ total }}
+
+</h2>
+
+        <br>
+
+        <h5>Delivery Address</h5>
+
+        <p>
+
+            {{ order.full_name }}<br>
+
+            {{ order.address }}<br>
+
+            {{ order.city }},
+            {{ order.state }} -
+            {{ order.pincode }}
+
+        </p>
+
+        <p>
+
+            📞 {{ order.phone }}
+
+        </p>
+
+        <hr>
+
+        <h4>
+
+            🚚 Estimated Delivery
+
+        </h4>
+
+        <h5>
+
+            3 - 5 Business Days
+
+        </h5>
+        <br>
+
+<div class="alert alert-success">
+
+<h4>
+
+❤️ Thank You for Shopping with CodeAlpha Store!
+
+</h4>
+
+<p>
+
+Your order has been placed successfully.
+
+A confirmation has been generated.
+
+We hope to see you again!
+
+</p>
+
+</div>
+
+        <br>
+
+        <a href="/"
+           class="btn btn-primary">
+
+            Continue Shopping
+
+        </a>
+
+        <a href="/orders/"
+           class="btn btn-success">
+
+            View Orders
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
